@@ -21,6 +21,14 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Ensure Flutter Android project files exist
+        run: |
+          cp pubspec.yaml /tmp/pubspec.yaml
+          cp lib/main.dart /tmp/main.dart
+          flutter create --org com.mano --project-name football_center .
+          cp /tmp/pubspec.yaml pubspec.yaml
+          cp /tmp/main.dart lib/main.dart
+
       - name: Get dependencies
         run: flutter pub get
 
